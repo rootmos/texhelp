@@ -102,6 +102,8 @@ env \
     -u TEXHELP_DESTDIR \
     -u TEXHELP_FORCE \
     -u TEXHELP_YEAR \
+    -u LS_COLORS \
+    -u FETCH_MANIFEST \
     ./install-tl "${ARGS[@]}"
 
 cat <<EOF > "$DESTDIR/$YEAR/.env"
