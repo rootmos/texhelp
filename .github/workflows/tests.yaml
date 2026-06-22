@@ -33,7 +33,9 @@ jobs:
       run: .github/deps -b
 
     - name: Run installer
-      run: env TEXHELP_MIRROR= ./install.sh
+      run: ./retry -z30s -- ./install.sh
+      env:
+        TEXHELP_MIRROR: ""
 
     - name: Try activating the environment
       run: |
