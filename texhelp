@@ -4,7 +4,7 @@ set -o nounset -o pipefail -o errexit
 
 ACTION=
 FORCE=
-while getopts "cmzZiduefc-" OPT; do
+while getopts "cmzZiduUefc-" OPT; do
     case $OPT in
         c) ACTION=compile ;;
         m) ACTION=latexmk ;;
@@ -13,6 +13,7 @@ while getopts "cmzZiduefc-" OPT; do
         i) ACTION=install ;;
         d) ACTION=deps ;;
         u) ACTION=update ;;
+        U) ACTION=update-tlmgr ;;
         e) # shellcheck disable=SC2209
            ACTION=exec ;;
         f) FORCE=1 ;;
@@ -101,6 +102,8 @@ elif [ "$ACTION" = "deps" ] || [ "$ACTION" = "install" ]; then
     tlmgr install "${DEPS[@]}"
 elif [ "$ACTION" = "update" ]; then
     tlmgr update --all
+elif [ "$ACTION" = "update-tlmgr" ]; then
+    tlmgr update --self
 elif [ "$ACTION" = "exec" ]; then
     "$@"
 fi
