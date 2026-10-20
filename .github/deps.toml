@@ -4,6 +4,6 @@ alpine = [ "perl", "wget", "patch", "fping", "jq", "perl-list-moreutils", "rsync
 ubuntu = [ "wget", "patch", "fping", "jq", "liblist-moreutils-perl", "rsync", "curl" ]
 
 [tests]
-archlinux = [ "poppler" ]
+archlinux = [ "poppler", "harfbuzz" ]
 alpine = [ "poppler-utils", "uuidgen" ]
 ubuntu = [ "poppler-utils", "uuid-runtime" ]

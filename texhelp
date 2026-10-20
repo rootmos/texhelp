@@ -14,8 +14,7 @@ while getopts "cmzZiduUefc-" OPT; do
         d) ACTION=deps ;;
         u) ACTION=update ;;
         U) ACTION=update-tlmgr ;;
-        e) # shellcheck disable=SC2209
-           ACTION=exec ;;
+        e) ACTION="exec" ;;
         f) FORCE=1 ;;
         -) break ;;
         ?) exit 2 ;;
