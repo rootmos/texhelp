@@ -1,6 +1,6 @@
 [build]
 archlinux = [ "patch", "fping", "jq", "perl-list-moreutils", "rsync" ]
-alpine = [ "perl", "wget", "patch", "fping", "jq", "perl-list-moreutils", "rsync", "curl" ]
+alpine = [ "perl", "wget", "patch", "fping", "jq", "perl-list-moreutils", "rsync", "curl", "grep" ]
 ubuntu = [ "wget", "patch", "fping", "jq", "liblist-moreutils-perl", "rsync", "curl" ]
 
 [tests]

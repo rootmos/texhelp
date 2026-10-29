@@ -28,11 +28,12 @@ trap 'rm -rf $TMP' EXIT
 
 TEXHELP_MIRROR=${TEXHELP_MIRROR-https://mirror.ctan.org}
 if [[ -z "$TEXHELP_MIRROR" ]]; then
+    echo 1>&2 "checking mirrors..."
     "$SCRIPT_DIR/choose-mirror.pl" --max 0 --protocol https --format ndjson >"$TMP/mirrors.json"
     i=0
     export TEXHELP_DESTDIR TEXHELP_FORCE
     while true; do
-        jq --slurp ".[$i]" "$TMP/mirrors.json" >"$TMP/mirror.json"
+        jq --slurp --exit-status ".[$i]" "$TMP/mirrors.json" >"$TMP/mirror.json"
         i=$((i+1))
         if [[ $(jq -r '.status' "$TMP/mirror.json") != "ok" ]]; then
             continue
@@ -40,11 +41,16 @@ if [[ -z "$TEXHELP_MIRROR" ]]; then
         if [[ $(jq -r '.latency_ms' "$TMP/mirror.json") = "0" ]]; then
             continue
         fi
-        cat 1>&2 "$TMP/mirror.json"
+        HOST=$(jq -r '.host' "$TMP/mirror.json")
+        if grep -cq --file="$SCRIPT_DIR/mirror.rejectlist" <<< "$HOST"; then
+            echo 1>&2 "rejecting mirror: $HOST"
+            continue
+        fi
         if env TEXHELP_MIRROR="$(jq -r '.urls[0]' "$TMP/mirror.json" | sed 's,/$,,')" "$SCRIPT_DIR/install.sh"; then
             exit 0
         fi
         rm -rf "$DESTDIR"
+        echo 1>&2 "trying next mirror..."
     done
     exit 1
 fi
