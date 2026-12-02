@@ -68,7 +68,7 @@ def figure_out_distribution() -> str:
         return distro
 
     installers = {
-        "archlinux": "pacman",
+        "arch": "pacman",
         "alpine": "apk",
         "debian": "apt-get",
     }
@@ -123,7 +123,7 @@ def main(args):
     logger.info("%s: %s", op, ' '.join(deps))
 
     match distro:
-        case "archlinux":
+        case "arch":
             cmdline = [ "pacman" ]
             if not args.remove:
                 cmdline += [ "-S", "--needed" ]

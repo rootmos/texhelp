@@ -1,9 +1,9 @@
 [build]
-archlinux = [ "patch", "fping", "jq", "perl-list-moreutils", "rsync" ]
+arch = [ "patch", "fping", "jq", "perl-list-moreutils", "rsync" ]
 alpine = [ "perl", "wget", "patch", "fping", "jq", "perl-list-moreutils", "rsync", "curl", "grep" ]
 ubuntu = [ "wget", "patch", "fping", "jq", "liblist-moreutils-perl", "rsync", "curl" ]
 
 [tests]
-archlinux = [ "poppler", "harfbuzz" ]
+arch = [ "poppler", "harfbuzz" ]
 alpine = [ "poppler-utils", "uuidgen" ]
 ubuntu = [ "poppler-utils", "uuid-runtime" ]
