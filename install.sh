@@ -29,7 +29,15 @@ trap 'rm -rf $TMP' EXIT
 TEXHELP_MIRROR=${TEXHELP_MIRROR-https://mirror.ctan.org}
 if [[ -z "$TEXHELP_MIRROR" ]]; then
     echo 1>&2 "checking mirrors..."
-    "$SCRIPT_DIR/choose-mirror.pl" --max 0 --protocol https --format ndjson >"$TMP/mirrors.json"
+    "$SCRIPT_DIR/choose-mirror.pl" --max 0 --protocol https --format ndjson >"$TMP/mirrors.raw"
+
+    grep -v "^Warning:" <"$TMP/mirrors.raw" >"$TMP/mirrors.json"
+
+    if ! jq . "$TMP/mirrors.json" >/dev/null; then
+        cat "$TMP/mirrors.json"
+        exit 1
+    fi
+
     i=0
     export TEXHELP_DESTDIR TEXHELP_FORCE
     while true; do
